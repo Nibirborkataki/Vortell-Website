@@ -1,0 +1,20 @@
+import { chromium } from 'playwright-core'
+const out = process.env.SHOTS
+const browser = await chromium.launch({ channel: 'chrome', headless: true })
+const errors = []
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+page.on('pageerror', (e) => errors.push(String(e)))
+await page.goto('http://localhost:5179/', { waitUntil: 'domcontentloaded' })
+await page.waitForTimeout(1900)
+await page.screenshot({ path: `${out}/preloader.png` })
+const m = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+m.on('pageerror', (e) => errors.push(String(e)))
+await m.goto('http://localhost:5179/experience', { waitUntil: 'networkidle' })
+await m.waitForTimeout(4800)
+await m.tap('.burger')
+await m.waitForTimeout(1200)
+await m.screenshot({ path: `${out}/menu.png` })
+await m.tap('.mmenu >> text=Gallery')
+await m.waitForTimeout(3000)
+console.log(m.url(), JSON.stringify(errors))
+await browser.close()

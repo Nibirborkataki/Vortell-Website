@@ -1,0 +1,145 @@
+.ch4 {
+  position: relative;
+  z-index: 5;
+  padding: calc(var(--header-h) + 110px) var(--gutter) 150px;
+  border-radius: 32px 32px 0 0;
+  box-shadow: 0 -30px 80px rgba(11, 14, 46, 0.3);
+}
+.ch4__title {
+  margin-top: 26px;
+  font-size: clamp(2.4rem, 4.5vw, 5.4rem);
+  line-height: 1.05;
+}
+.ch4__rule {
+  margin: clamp(36px, 5vh, 56px) 0 0;
+  border: 0;
+  height: 1px;
+  background: var(--line-light);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin: clamp(28px, 3.4vh, 40px) 0 0;
+}
+.stat__num {
+  font-size: clamp(3rem, 4.6vw, 5.4rem);
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.stat__label {
+  margin: 14px 0 0;
+  font-size: clamp(0.95rem, 1vw, 1.12rem);
+  line-height: 1.45;
+  color: var(--muted-light);
+}
+
+/* sector cards */
+.sectors {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr 1fr;
+  gap: clamp(16px, 1.7vw, 32px);
+  margin-top: clamp(40px, 5vh, 64px);
+  perspective: 1200px;
+}
+.sector {
+  position: relative;
+  min-height: clamp(260px, 30vh, 330px);
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: var(--paper);
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+.sector--gov { background: linear-gradient(160deg, #3433b8, #2D2CAB 55%, #23228f); }
+.sector--edu { background: linear-gradient(180deg, #2fb592, #2aa88a 55%, #1d6f6e); }
+.sector--agro { background: linear-gradient(180deg, #8bc934, #78b52c 55%, #3f7a2e); }
+.sector .sector-art {
+  position: absolute;
+  top: 6%;
+  right: 4%;
+  width: 92%;
+  height: 62%;
+  z-index: -1;
+}
+.sector::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: -1;
+  background: linear-gradient(transparent, rgba(11, 14, 46, 0.35));
+}
+.sector__copy {
+  position: absolute;
+  left: clamp(22px, 1.8vw, 34px);
+  bottom: clamp(22px, 2vw, 32px);
+}
+.sector__kind {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.sector__title {
+  margin-top: 8px;
+  font-size: clamp(1.7rem, 2.2vw, 2.6rem);
+  line-height: 1.05;
+}
+.sector__tag {
+  position: absolute;
+  left: clamp(22px, 1.8vw, 34px);
+  top: clamp(20px, 1.8vw, 30px);
+}
+
+/* next chapter link */
+.next-chapter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: clamp(80px, 12vh, 140px);
+}
+.next-chapter__link {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(18px, 2vw, 34px);
+  font-size: clamp(2.6rem, 6vw, 7rem);
+  line-height: 1;
+}
+.next-chapter__link em {
+  color: var(--lime);
+}
+.next-chapter__arrow {
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 6vw, 100px);
+  height: clamp(56px, 6vw, 100px);
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  transition: transform 0.5s var(--ease-out), background 0.3s;
+}
+.next-chapter__link:hover .next-chapter__arrow {
+  transform: rotate(-45deg) scale(1.08);
+  background: var(--white);
+}
+
+.ch4 .section-label {
+  color: var(--paper);
+}
+
+@media (max-width: 1100px) {
+  .sectors { grid-template-columns: 1fr 1fr; }
+  .sector--gov { grid-column: 1 / -1; }
+}
+
+@media (max-width: 900px) {
+  .ch4 { padding-top: calc(var(--header-h) + 50px); border-radius: 22px 22px 0 0; }
+  .ch4__title { font-size: clamp(2.2rem, 9vw, 3.4rem); }
+  .stats { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+}
+
+@media (max-width: 640px) {
+  .sectors { grid-template-columns: 1fr; }
+  .sector { min-height: 250px; }
+}

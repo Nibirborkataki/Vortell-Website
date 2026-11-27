@@ -1,0 +1,13 @@
+.vq {
+  margin: clamp(80px, 12vh, 140px) 0 0;
+}
+.vq__quote {
+  margin: 22px 0 0;
+  max-width: 19em;
+  font-size: clamp(2rem, 3.6vw, 4.2rem);
+  font-style: italic;
+  line-height: 1.18;
+}
+.vq__w {
+  display: inline;
+}

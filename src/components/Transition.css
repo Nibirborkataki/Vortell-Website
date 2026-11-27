@@ -1,0 +1,89 @@
+.vt {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* --- Vortex portal --- */
+.vt-vortex {
+  overflow: hidden;
+}
+.vt-spiral {
+  position: absolute;
+  max-width: none;
+  border-radius: 50%;
+  will-change: transform;
+}
+.vt-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(28px, 4vw, 52px) clamp(36px, 6vw, 88px);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  box-shadow: 0 40px 80px -20px rgba(11, 14, 46, 0.6);
+  white-space: nowrap;
+}
+.vt-card__eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.vt-card__title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(2.2rem, 5vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* --- Page turn --- */
+.vt-turn {
+  perspective: 1800px;
+  perspective-origin: 0% 50%;
+}
+.vt-turn__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(11, 14, 46, 0.65), rgba(11, 14, 46, 0.05) 70%);
+}
+.vt-turn__sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: 0% 50%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  background: var(--paper);
+  box-shadow: 30px 0 60px rgba(11, 14, 46, 0.25);
+  will-change: transform;
+}
+.vt-turn__inner {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.vt-turn__gloss {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 30%, rgba(11, 14, 46, 0.35));
+  pointer-events: none;
+}
+
+/* --- Spark flood --- */
+.vt-spark__dot {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
