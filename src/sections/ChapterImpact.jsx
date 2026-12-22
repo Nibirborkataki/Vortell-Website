@@ -9,7 +9,7 @@ import './ChapterImpact.css'
 
 const STATS = [
   { value: 40, suffix: '+', label: ['years of combined', 'team expertise'] },
-  { value: 6, suffix: '', label: ['crafts under', 'one roof'] },
+  { value: 7, suffix: '', label: ['crafts under', 'one roof'] },
   { value: 360, suffix: '°', label: ['digital, social, traditional', '& mixed-media campaigns'] },
   { text: 'AI', label: ['assisted workflows for', 'speed & sharper insight'] },
 ]

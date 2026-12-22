@@ -2,7 +2,7 @@ import ServiceIcon from './ServiceIcon'
 import { ArrowUpRight } from './Icons'
 import { TLink } from './Transition'
 
-export default function ServiceCard({ s, i, total = 6, style }) {
+export default function ServiceCard({ s, i, total = 7, style }) {
   return (
     <article className="svc-card" style={style}>
       <div className="svc-card__top">

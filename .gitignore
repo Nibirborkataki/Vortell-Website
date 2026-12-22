@@ -27,6 +27,9 @@ coverage/
 .eslintcache
 *.tsbuildinfo
 
+# Original full-size gallery photos (optimised copies live in public/gallery)
+gallery-raw/
+
 # Local screenshots from the visual test scripts
 shots/
 

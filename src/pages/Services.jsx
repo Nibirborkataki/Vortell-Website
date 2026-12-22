@@ -10,6 +10,7 @@ import { Arrow } from '../components/Icons'
 import { SectorCards, applySectorMotion } from '../sections/ChapterImpact'
 import '../components/ServiceCard.css'
 import '../sections/ChapterImpact.css'
+import WebAppDev from '../sections/WebAppDev'
 import './Services.css'
 
 export default function Services() {
@@ -29,10 +30,10 @@ export default function Services() {
     <div ref={scope}>
       <PageHero
         eyebrow="Services"
-        name="Six crafts"
+        name="Seven crafts"
         tone="c-lime"
         dark
-        lines={['Six crafts.', 'One studio.', <em className="c-lime" key="v">One voice.</em>]}
+        lines={['Seven crafts.', 'One studio.', <em className="c-lime" key="v">One voice.</em>]}
         lead="Content-first, from the caption to the campaign. Pick one craft or bring us the whole story."
         pose="idea"
         label="Services"
@@ -40,9 +41,11 @@ export default function Services() {
 
       <section className="section svc-page">
         <div className="svc-grid">
-          {SERVICES.map((s, i) => <ServiceCard key={i} s={s} i={i} total={SERVICES.length} />)}
+          {SERVICES.map((s, i) => (s.icon === 'web' ? null : <ServiceCard key={i} s={s} i={i} total={SERVICES.length} />))}
         </div>
       </section>
+
+      <WebAppDev />
 
       <ChapterStrategy eyebrow="How we work" label="Our process" />
 

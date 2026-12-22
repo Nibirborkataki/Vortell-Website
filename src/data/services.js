@@ -35,6 +35,12 @@ export const SERVICES = [
     tags: ['Analytics', 'Reports', 'Mission-critical'],
     icon: 'performance',
   },
+  {
+    title: ['Web & App', 'Development'],
+    text: 'Fast, beautiful websites, web apps and mobile apps that turn your story into an experience people use.',
+    tags: ['Websites', 'Mobile apps', 'E-commerce'],
+    icon: 'web',
+  },
 ]
 
 export const STEPS = [

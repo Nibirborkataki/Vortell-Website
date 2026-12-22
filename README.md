@@ -39,10 +39,22 @@ npm run preview
 Content (services, process steps) lives in `src/data/services.js`.
 Which transition each route uses is set in `ROUTES` in `src/components/Transition.jsx`.
 
+## Adding gallery photos
+
+1. Put the original photos in `gallery-raw/` (not committed). Optional subfolders become filter
+   buttons, e.g. `gallery-raw/Events/`, `gallery-raw/Campaigns/`.
+2. Run `npm run gallery`. It writes web-sized WebP files to `public/gallery/` and the list to
+   `src/data/gallery.json`. Captions come from file names; edit `title` in that JSON to change them.
+3. Commit `public/gallery/` and `src/data/gallery.json`.
+
+Photos show in black & white and fill with colour from the centre on hover (on phones, as they scroll
+into view). Clicking opens a full-screen viewer with previous/next buttons, arrow keys and swipe.
+Until photos are added, the Gallery shows placeholder tiles.
+
 ## Not wired yet
 
 - The contact form only animates and offers a `mailto:` link. Connect it to a real endpoint in `submit()` in `src/pages/Contact.jsx`.
-- Gallery items are placeholders (`WORK` in `src/pages/Gallery.jsx`).
+- Gallery photos still need to be added (see above).
 - About / Services / Gallery had no design screens; they reuse the design system.
 
 ## Visual testing

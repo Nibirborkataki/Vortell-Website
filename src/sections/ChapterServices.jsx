@@ -7,7 +7,7 @@ import Eyebrow from '../components/Eyebrow'
 import '../components/ServiceCard.css'
 import './ChapterServices.css'
 
-const TILT = [-2.5, 1.2, -1, 2, -1.6, 1]
+const TILT = [-2.5, 1.2, -1, 2, -1.6, 1.4, -1]
 
 export default function ChapterServices() {
   const scope = useGsap((el) => {
@@ -87,7 +87,7 @@ export default function ChapterServices() {
             lines={['We tell your story', 'in every format', <em key="a">people stop</em>, <em key="b">scrolling for.</em>]}
           />
           <p className="ch2__lead">
-            Content-first, from the caption to the campaign. Six crafts, one studio, one consistent voice.
+            Content-first, from the caption to the campaign. Seven crafts, one studio, one consistent voice.
           </p>
           <div className="ch2__count" aria-hidden="true">
             <span className="ch2__count-now">01</span>

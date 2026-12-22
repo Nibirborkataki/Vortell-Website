@@ -30,6 +30,13 @@ export default function ServiceIcon({ name }) {
           <circle cx="20" cy="20" r="2.6" fill={L} />
           <path d="M30 10l4-4" {...P} />
         </>)}
+        {name === 'web' && (<>
+          <rect x="4" y="8" width="26" height="20" rx="3" {...P} />
+          <path d="M4 13h26" {...P} />
+          <rect x="24" y="16" width="12" height="20" rx="2.5" fill="#0B0E2E" stroke="#F5F6F0" strokeWidth="2.2" />
+          <path d="M11 19l-3 2.5 3 2.5M17 19l3 2.5-3 2.5" stroke={L} strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="30" cy="32" r="1.4" fill={L} />
+        </>)}
         {name === 'performance' && (<>
           <path d="M6 33h28" {...P} />
           <path d="M9 27l8-8 6 5 10-12" {...P} />

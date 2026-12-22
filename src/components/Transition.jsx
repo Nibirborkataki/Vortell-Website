@@ -18,7 +18,7 @@ export const ROUTES = {
   '/': { title: 'Home', chapter: 'Prologue', transition: 'vortex', flood: '#0B0E2E' },
   '/about': { title: 'About', chapter: 'Our story', transition: 'spark', flood: '#86C530' },
   '/experience': { title: 'Our Experience', chapter: 'Chapter 05', transition: 'vortex', flood: '#F5F6F0' },
-  '/services': { title: 'Services', chapter: 'Six crafts', transition: 'vortex', flood: '#2DB38C' },
+  '/services': { title: 'Services', chapter: 'Seven crafts', transition: 'vortex', flood: '#2DB38C' },
   '/gallery': { title: 'Gallery', chapter: 'The archive', transition: 'spark', flood: '#10A9E3' },
   '/contact': { title: 'Get in touch', chapter: 'Epilogue', transition: 'pageturn', flood: '#EBEDE4' },
 }
