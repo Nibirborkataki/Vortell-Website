@@ -41,7 +41,7 @@ Which transition each route uses is set in `ROUTES` in `src/components/Transitio
 
 ## Adding gallery photos
 
-1. Put the original photos in `gallery-raw/` (not committed). Optional subfolders become filter
+1. Put the original photos (and reels, `.mp4` with a same-named `.jpg` cover) in `gallery-raw/` (not committed). Optional subfolders become filter
    buttons, e.g. `gallery-raw/Events/`, `gallery-raw/Campaigns/`.
 2. Run `npm run gallery`. It writes web-sized WebP files to `public/gallery/` and the list to
    `src/data/gallery.json`. Captions come from file names; edit `title` in that JSON to change them.

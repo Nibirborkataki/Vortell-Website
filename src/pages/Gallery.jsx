@@ -10,8 +10,9 @@ import './Gallery.css'
 const BASE = import.meta.env.BASE_URL
 const PHOTO_ITEMS = PHOTOS.map((p) => ({
   ...p,
-  full: `${BASE}gallery/full/${p.id}.webp`,
-  thumb: `${BASE}gallery/thumb/${p.id}.webp`,
+  full: p.type === 'video' && !p.poster ? null : `${BASE}gallery/full/${p.id}.webp`,
+  thumb: p.type === 'video' && !p.poster ? null : `${BASE}gallery/thumb/${p.id}.webp`,
+  src: p.type === 'video' ? `${BASE}gallery/video/${p.video}` : null,
 }))
 const HAS_PHOTOS = PHOTO_ITEMS.length > 0
 
@@ -39,18 +40,65 @@ function Pattern({ i }) {
   )
 }
 
+const PlayIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg>
+)
+
 function Photo({ p, i, onOpen }) {
+  const video = useRef(null)
+  const isVideo = p.type === 'video'
+  // reels play while hovered (or while inked on touch screens)
+  useEffect(() => {
+    if (!isVideo) return
+    const v = video.current
+    const tile = v?.closest('.photo')
+    if (!tile) return
+    const play = () => { v.play().catch(() => {}) }
+    const stop = () => { v.pause() }
+    tile.addEventListener('pointerenter', play)
+    tile.addEventListener('pointerleave', stop)
+    const mo = new MutationObserver(() => (tile.classList.contains('is-inked') ? play() : stop()))
+    mo.observe(tile, { attributes: true, attributeFilter: ['class'] })
+    return () => {
+      tile.removeEventListener('pointerenter', play)
+      tile.removeEventListener('pointerleave', stop)
+      mo.disconnect()
+    }
+  }, [isVideo])
+
   return (
     <button
       type="button"
       className="photo"
       style={{ aspectRatio: `${p.width} / ${p.height}` }}
       onClick={(e) => onOpen(i, e)}
-      aria-label={`Open ${p.title || `photo ${i + 1}`}`}
+      aria-label={`${isVideo ? 'Play' : 'Open'} ${p.title || `${isVideo ? 'reel' : 'photo'} ${i + 1}`}`}
       data-cursor
     >
-      <img className="photo__img photo__img--bw" src={p.thumb} alt="" loading="lazy" decoding="async" width={p.width} height={p.height} />
-      <img className="photo__img photo__img--ink" src={p.thumb} alt={p.title || ''} loading="lazy" decoding="async" width={p.width} height={p.height} />
+      {isVideo ? (
+        <>
+          {p.thumb
+            ? <img className="photo__img photo__img--bw" src={p.thumb} alt="" loading="lazy" decoding="async" width={p.width} height={p.height} />
+            : <video className="photo__img photo__img--bw" src={`${p.src}#t=0.5`} muted playsInline preload="metadata" aria-hidden="true" />}
+          <video
+            ref={video}
+            className="photo__img photo__img--ink"
+            src={p.src}
+            poster={p.thumb || undefined}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-hidden="true"
+          />
+          <span className="photo__badge"><PlayIcon /> Reel</span>
+        </>
+      ) : (
+        <>
+          <img className="photo__img photo__img--bw" src={p.thumb} alt="" loading="lazy" decoding="async" width={p.width} height={p.height} />
+          <img className="photo__img photo__img--ink" src={p.thumb} alt={p.title || ''} loading="lazy" decoding="async" width={p.width} height={p.height} />
+        </>
+      )}
       {(p.title || p.category) && (
         <span className="photo__copy">
           {p.category && <span className="tile__kind">{p.category}</span>}
@@ -58,7 +106,7 @@ function Photo({ p, i, onOpen }) {
         </span>
       )}
       <span className="photo__zoom" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2" /><path d="M16 16l4 4M11 8v6M8 11h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+        {isVideo ? <PlayIcon /> : <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2" /><path d="M16 16l4 4M11 8v6M8 11h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>}
       </span>
     </button>
   )

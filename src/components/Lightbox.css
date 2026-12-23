@@ -116,3 +116,7 @@
   .lb__nav { top: auto; bottom: 28px; translate: none; }
   .lb__caption { bottom: 92px; }
 }
+.lb__video {
+  background: #000;
+  outline: none;
+}

@@ -67,7 +67,10 @@ export default function Lightbox({ items, index, origin, onChange, onClose }) {
       { autoAlpha: 0, x: d * 80, scale: d ? 1 : 0.92 },
       { autoAlpha: 1, x: 0, scale: 1, duration: d ? 0.6 : 0.9, delay: d ? 0 : 0.25, ease: 'power3.out' })
     // preload neighbours
-    ;[1, -1].forEach((s) => { new Image().src = items[(index + s + items.length) % items.length].full })
+    ;[1, -1].forEach((s) => {
+      const n = items[(index + s + items.length) % items.length]
+      if (n.type !== 'video' && n.full) new Image().src = n.full
+    })
   }, [open, index, items])
 
   // keyboard
@@ -115,16 +118,33 @@ export default function Lightbox({ items, index, origin, onChange, onClose }) {
       onClick={(e) => { if (e.target === e.currentTarget || e.target.classList.contains('lb__stage')) close() }}
     >
       <div className="lb__stage">
-        <img
-          key={item.full}
-          ref={img}
-          className="lb__img"
-          src={item.full}
-          alt={item.title || `Gallery photo ${index + 1}`}
-          width={item.width}
-          height={item.height}
-          draggable="false"
-        />
+        {item.type === 'video' ? (
+          <video
+            key={item.src}
+            ref={img}
+            className="lb__img lb__video"
+            src={item.src}
+            poster={item.full || undefined}
+            width={item.width}
+            height={item.height}
+            controls
+            autoPlay
+            playsInline
+            loop
+            aria-label={item.title || `Gallery reel ${index + 1}`}
+          />
+        ) : (
+          <img
+            key={item.full}
+            ref={img}
+            className="lb__img"
+            src={item.full}
+            alt={item.title || `Gallery photo ${index + 1}`}
+            width={item.width}
+            height={item.height}
+            draggable="false"
+          />
+        )}
       </div>
 
       <div className="lb__chrome">
