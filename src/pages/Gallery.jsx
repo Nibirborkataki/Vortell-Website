@@ -55,14 +55,13 @@ function Photo({ p, i, onOpen }) {
     if (!tile) return
     const play = () => { v.play().catch(() => {}) }
     const stop = () => { v.pause() }
+    // touch screens: no hover preview, the reel plays when opened in the viewer
+    if (!window.matchMedia('(hover: hover)').matches) return
     tile.addEventListener('pointerenter', play)
     tile.addEventListener('pointerleave', stop)
-    const mo = new MutationObserver(() => (tile.classList.contains('is-inked') ? play() : stop()))
-    mo.observe(tile, { attributes: true, attributeFilter: ['class'] })
     return () => {
       tile.removeEventListener('pointerenter', play)
       tile.removeEventListener('pointerleave', stop)
-      mo.disconnect()
     }
   }, [isVideo])
 
@@ -132,16 +131,6 @@ export default function Gallery() {
     setOpen(i)
   }
 
-  // touch screens have no hover: ink the photo while it sits in the middle of the screen
-  useEffect(() => {
-    if (!HAS_PHOTOS || window.matchMedia('(hover: hover)').matches) return
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((en) => en.target.classList.toggle('is-inked', en.isIntersecting)),
-      { rootMargin: '-35% 0px -35% 0px' },
-    )
-    grid.current?.querySelectorAll('.photo').forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [filter])
 
   const scope = useGsap((el) => {
     gsap.from(el.querySelectorAll('.tile, .photo'), {
@@ -169,7 +158,7 @@ export default function Gallery() {
         name="The archive"
         tone="c-cyan"
         lines={["Stories we've", <>helped <em className="c-cyan">tell.</em></>]}
-        lead="A look at the campaigns, shoots and moments behind our clients' next chapters. Hover to bring a story to colour."
+        lead="A look at the campaigns, shoots and moments behind our clients' next chapters."
         pose="point"
         label="Gallery"
       />

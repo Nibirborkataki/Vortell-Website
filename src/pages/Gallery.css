@@ -131,8 +131,7 @@
     transform 1.1s var(--ease-out);
 }
 .photo:hover .photo__img--ink,
-.photo:focus-visible .photo__img--ink,
-.photo.is-inked .photo__img--ink {
+.photo:focus-visible .photo__img--ink {
   -webkit-mask-size: 360% 360%;
   mask-size: 360% 360%;
   transition: -webkit-mask-size 1.15s cubic-bezier(0.22, 1, 0.36, 1), mask-size 1.15s cubic-bezier(0.22, 1, 0.36, 1),
@@ -185,11 +184,9 @@
   transition: opacity 0.4s, scale 0.5s var(--ease-out);
 }
 .photo:hover::after,
-.photo:focus-visible::after,
-.photo.is-inked::after { opacity: 1; }
+.photo:focus-visible::after { opacity: 1; }
 .photo:hover .photo__copy,
-.photo:focus-visible .photo__copy,
-.photo.is-inked .photo__copy { opacity: 1; transform: none; }
+.photo:focus-visible .photo__copy { opacity: 1; transform: none; }
 .photo:hover .photo__zoom,
 .photo:focus-visible .photo__zoom { opacity: 1; scale: 1; }
 
@@ -226,3 +223,14 @@
   backdrop-filter: blur(6px);
 }
 .photo__badge svg { color: var(--lime); }
+
+/* touch screens have no hover: show photos in full colour with captions visible */
+@media (hover: none) {
+  .photo__img--bw { display: none; }
+  .photo__img--ink {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .photo::after { opacity: 1; }
+  .photo__copy { opacity: 1; transform: none; }
+}
